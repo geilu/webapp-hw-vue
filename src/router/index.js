@@ -6,6 +6,7 @@ const routes = [
     path: "/",
     name: "home",
     component: HomeView,
+    meta: { requiresAuth: true },
   },
   {
     path: "/signup",
@@ -31,17 +32,32 @@ const routes = [
     path: "/post/:id",
     name: "post",
     component: () => import("../views/PostInfoView.vue"),
+    meta: { requiresAuth: true },
   },
   {
     path: "/post/new",
     name: "post-new",
     component: () => import("../views/AddPostView.vue"),
+    meta: { requiresAuth: true },
   },
 ];
 
 const router = createRouter({
   history: createWebHashHistory(),
   routes,
+});
+
+router.beforeEach((to) => {
+  const loggedIn = !!localStorage.getItem("token");
+
+  if (to.meta.requiresAuth && !loggedIn) {
+    return { path: "/login", query: { redirect: to.fullPath } };
+  }
+
+  // keep logged-in users away from login/signup
+  if ((to.path === "/login" || to.path === "/signup") && loggedIn) {
+    return "/";
+  }
 });
 
 export default router;
