@@ -52,7 +52,9 @@ function handleProfileImageError() {
     </div>
 
     <p class="post-content">{{ post.content }}</p>
-    <button @click="emit('like', post.id)" class="like-button">{{ likes }} Like</button>
+    <button @click="emit('like', post.id)" class="like-button">
+      {{ likes }} Like
+    </button>
   </RouterLink>
 </template>
 l
