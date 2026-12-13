@@ -31,7 +31,7 @@ function handleProfileImageError() {
 </script>
 
 <template>
-  <RouterLink :to="`/post/${props.postId}`" class="post">
+  <RouterLink :to="`/post/${post.id}`" class="post">
     <div class="post-info">
       <a href="#">
         <img

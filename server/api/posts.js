@@ -34,3 +34,4 @@ export const createPost = (post) =>
 export const updatePost = (id, post) =>
   request(`${API}/${id}`, { method: "PUT", body: JSON.stringify(post) });
 export const deletePost = (id) => request(`${API}/${id}`, { method: "DELETE" });
+export const deleteAllPosts = () => request(API, { method: "DELETE" });
