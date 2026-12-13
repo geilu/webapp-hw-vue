@@ -43,3 +43,15 @@
     font-weight: 800;
     cursor: pointer;
 }
+
+/* general */
+button {
+    background-color: var(--button-cta);
+    text-decoration: none;
+    color: white;
+    padding: 0.5em 1em;
+    font-size: 16px;
+    border-radius: 6px;
+    font-weight: 800;
+    cursor: pointer;
+}
