@@ -47,32 +47,32 @@ function validatePassword(password) {
 <template>
   <div>
     <PageHeader activeTab="signup" />
-    <div class="signup-page">
+    <div class="sl-page">
       <h1>Create an account</h1>
-      <form class="signup-form" @submit.prevent="onSubmit">
-        <div class="signup-form-row">
+      <form class="sl-form" @submit.prevent="onSubmit">
+        <div class="sl-form-row">
           <p>Email</p>
           <input
             type="email"
             placeholder="user@example.com"
-            class="signup-input"
+            class="sl-input"
             required
           />
         </div>
-        <div class="signup-password-container">
-          <div class="signup-form-row">
+        <div class="sl-password-container">
+          <div class="sl-form-row">
             <p>Password</p>
             <input
               v-model="password"
               type="password"
               placeholder="Password"
-              class="signup-input"
+              class="sl-input"
               required
             />
           </div>
           <p v-if="error" class="error">Password invalid - {{ error }}</p>
         </div>
-        <button type="submit" class="signup-button">Sign up</button>
+        <button type="submit" class="sl-button">Sign up</button>
         <div class="requirements-container">
           <h3>Password requirements</h3>
           <ul class="requirements-list">
@@ -103,49 +103,7 @@ function validatePassword(password) {
 </template>
 
 <style>
-.signup-page {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-height: 80vh;
-  justify-content: center;
-}
-.signup-form {
-  background-color: #c8e5fa;
-  padding: 2em;
-  border-radius: 8px;
-  display: flex;
-  flex-direction: column;
-  gap: 1em;
-  max-width: 20em;
-  align-items: flex-end;
-}
-.signup-form-row {
-  display: flex;
-  flex-direction: row;
-  gap: 0.5em;
-}
-.signup-input {
-  padding: 0.875em 0.5em;
-  border-radius: 8px;
-  align-self: center;
-  font-size: 16px;
-}
-.signup-password-container {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-}
-.signup-button {
-  background-color: #375482;
-  text-decoration: none;
-  color: white;
-  padding: 0.5em 1em;
-  font-size: 16px;
-  border-radius: 6px;
-  font-weight: 800;
-  cursor: pointer;
-}
+@import "../assets/styles.css";
 .requirements-container {
   display: flex;
   flex-direction: column;

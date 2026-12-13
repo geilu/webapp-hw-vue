@@ -1,0 +1,45 @@
+/* login/signup page classes */
+.sl-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 80vh;
+    justify-content: center;
+}
+.sl-form {
+    background-color: #c8e5fa;
+    padding: 2em;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+    max-width: 20em;
+    align-items: flex-end;
+}
+.sl-form-row {
+    display: flex;
+    flex-direction: row;
+    gap: 0.5em;
+}
+.sl-input {
+    padding: 0.875em 0.5em;
+    border-radius: 8px;
+    align-self: center;
+    font-size: 16px;
+}
+.sl-password-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+.sl-button {
+    background-color: #375482;
+    text-decoration: none;
+    color: white;
+    padding: 0.5em 1em;
+    font-size: 16px;
+    border-radius: 6px;
+    border: none;
+    font-weight: 800;
+    cursor: pointer;
+}
