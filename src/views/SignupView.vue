@@ -5,15 +5,50 @@ import { useRouter } from "vue-router";
 import PageFooter from "@/components/PageFooter.vue";
 
 const router = useRouter();
+const email = ref("");
+const username = ref("");
 const password = ref("");
 const error = ref("");
+const serverError = ref("");
 
-function onSubmit() {
+async function onSubmit() {
+  serverError.value = "";
   error.value = validatePassword(password.value);
   if (error.value) {
-    return; // stay on page and show error
+    return;
   }
-  router.push(".");
+
+  const ok = await signup();
+  if (ok) {
+    router.push(".");
+  }
+}
+
+async function signup() {
+  try {
+    const res = await fetch("http://localhost:3000/api/signup", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        email: email.value,
+        password: password.value,
+        username: username.value,
+      }),
+    });
+    const data = await res.json();
+
+    if (!res.ok) {
+      serverError.value = data.error || "Something went wrong";
+      return false;
+    }
+
+    localStorage.setItem("token", data.token);
+    return true;
+  } catch (err) {
+    // backend down, network error, or non-JSON response
+    serverError.value = "Could not reach the server";
+    return false;
+  }
 }
 
 function validatePassword(password) {
@@ -53,9 +88,21 @@ function validatePassword(password) {
         <div class="sl-form-row">
           <p>Email</p>
           <input
+            v-model="email"
             type="email"
             placeholder="user@example.com"
             class="sl-input"
+            required
+          />
+        </div>
+        <div class="sl-form-row">
+          <p>Username</p>
+          <input
+            v-model="username"
+            type="text"
+            placeholder="johndoe"
+            class="sl-input"
+            @keydown.space.prevent
             required
           />
         </div>
@@ -72,6 +119,7 @@ function validatePassword(password) {
           </div>
           <p v-if="error" class="error">Password invalid - {{ error }}</p>
         </div>
+        <p v-if="serverError" class="error">{{ serverError }}</p>
         <button type="submit" class="sl-button">Sign up</button>
         <div class="requirements-container">
           <h3>Password requirements</h3>
