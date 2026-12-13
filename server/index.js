@@ -1,3 +1,4 @@
+require("dotenv").config();
 const express = require("express");
 const { pool, initDb } = require("./database");
 const cors = require("cors");
@@ -12,8 +13,6 @@ app.use(express.json());
 
 app.use(cors());
 app.use(cookieParser()); // Parse Cookie header and populate req.cookies with an object keyed by the cookie names.
-
-app.get("/api/hello", (req, res) => res.json({ message: "Hello!" }));
 
 // 1. POST /api/posts - create a post
 app.post("/api/posts", async (req, res) => {
@@ -115,6 +114,49 @@ app.delete("/api/posts", async (req, res) => {
   } catch (err) {
     console.error(err.message);
     res.status(500).json({ error: err.message });
+  }
+});
+
+app.post("/api/signup", async (req, res) => {
+  const { email, password, username } = req.body;
+
+  if (!email || !password || !username) {
+    return res
+      .status(400)
+      .json({ error: "Email, password and username are required" });
+  }
+
+  try {
+    const existing = await pool.query(
+      "SELECT user_id FROM users WHERE email = $1 OR username = $2",
+      [email, username]
+    );
+    if (existing.rows.length > 0) {
+      return res
+        .status(409)
+        .json({ error: "Email or username already in use" });
+    }
+
+    const passwordHash = await bcrypt.hash(password, 10);
+
+    const result = await pool.query(
+      `INSERT INTO users (username, email, password)
+       VALUES ($1, $2, $3)
+       RETURNING user_id, username, email`,
+      [username, email, passwordHash]
+    );
+    const user = result.rows[0];
+
+    const token = jwt.sign(
+      { id: user.user_id, username: user.username },
+      process.env.JWT_SECRET,
+      { expiresIn: "7d" }
+    );
+
+    res.status(201).json({ user, token });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Server error" });
   }
 });
 

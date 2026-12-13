@@ -5,6 +5,8 @@ import { useRouter } from "vue-router";
 import PageFooter from "@/components/PageFooter.vue";
 
 const router = useRouter();
+const email = ref("");
+const username = ref("");
 const password = ref("");
 const error = ref("");
 
@@ -13,7 +15,24 @@ function onSubmit() {
   if (error.value) {
     return; // stay on page and show error
   }
+  signup();
   router.push(".");
+}
+
+async function signup() {
+  const res = await fetch("http://localhost:3000/api/signup", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      email: email.value,
+      password: password.value,
+      username: username.value,
+    }),
+  });
+  const data = await res.json();
+  if (res.ok) {
+    localStorage.setItem("token", data.token);
+  }
 }
 
 function validatePassword(password) {
@@ -53,9 +72,21 @@ function validatePassword(password) {
         <div class="sl-form-row">
           <p>Email</p>
           <input
+            v-model="email"
             type="email"
             placeholder="user@example.com"
             class="sl-input"
+            required
+          />
+        </div>
+        <div class="sl-form-row">
+          <p>Username</p>
+          <input
+            v-model="username"
+            type="text"
+            placeholder="johndoe"
+            class="sl-input"
+            @keydown.space.prevent
             required
           />
         </div>
