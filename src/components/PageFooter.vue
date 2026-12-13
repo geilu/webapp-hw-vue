@@ -9,6 +9,7 @@ defineProps({
     <nav class="footer-items">
       <a href="https://ut.ee/en" class="footer-link">Privacy policy</a>
       <a href="https://ut.ee/en" class="footer-link">Terms of Service</a>
+      <router-link to="/contacts" class="footer-link">Contact us</router-link>
     </nav>
   </footer>
 </template>

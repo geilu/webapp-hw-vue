@@ -16,6 +16,12 @@ const routes = [
     component: () =>
       import(/* webpackChunkName: "about" */ "../views/SIgnupView.vue"),
   },
+  {
+    path: "/contacts",
+    name: "contacts",
+    component: () =>
+      import(/* webpackChunkName: "about" */ "../views/ContactUsView.vue"),
+  },
 ];
 
 const router = createRouter({
