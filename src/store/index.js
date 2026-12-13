@@ -1,4 +1,5 @@
 import { createStore } from "vuex";
+import { getPosts } from "@/api/posts";
 
 export default createStore({
   state: {
@@ -39,21 +40,11 @@ export default createStore({
       commit("setPostsError", "");
 
       try {
-        const response = await fetch(
-          "https://api.npoint.io/f644ae863237d7cd40b1"
+        const posts = await getPosts(); // already mapped by mapPost in posts.js
+        commit(
+          "setPosts",
+          posts.map((p) => ({ ...p, likes: 0 }))
         );
-
-        if (!response.ok) {
-          throw new Error(`Could not load posts (${response.status})`);
-        }
-
-        const posts = await response.json();
-
-        if (!Array.isArray(posts)) {
-          throw new Error("The posts response was not a list.");
-        }
-
-        commit("setPosts", posts);
       } catch (error) {
         commit("setPostsError", error.message || "Could not load posts.");
       } finally {

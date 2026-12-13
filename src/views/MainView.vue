@@ -19,6 +19,8 @@ function handleLike(postId) {
 function resetLikes() {
   store.commit("resetLikes");
 }
+
+console.log(posts.value);
 </script>
 
 <template>
@@ -27,15 +29,11 @@ function resetLikes() {
     <div class="content-center">
       <section id="post-list" class="post-list">
         <PostList
-          v-for="(post, index) in posts"
-          :key="index"
-          :profileImageURL="post.profileImageURL"
-          :username="post.username"
-          :date="post.date"
-          :imageURL="post.imageURL"
-          :content="post.content"
+          v-for="post in posts"
+          :key="post.id"
+          :post="post"
           :likes="post.likes ?? 0"
-          @like="handleLike(post.id)"
+          @like="handleLike"
         />
       </section>
       <button v-on:click="resetLikes">Reset likes</button>

@@ -3,23 +3,22 @@ import { computed, ref } from "vue";
 import fallbackImage from "../assets/me.png";
 
 const props = defineProps({
-  postId: { type: Number, default: 0 },
-  profileImageURL: { type: String, default: "" },
-  username: { type: String, default: "" },
-  date: { type: String, default: "" },
-  imageURL: { type: String, default: "" },
-  content: { type: String, default: "" },
+  post: { type: Object, required: true },
   likes: { type: Number, default: 0 },
 });
 
 const showingFallback = ref(false);
 const fallbackFailed = ref(false);
-const emit = defineEmits(["like"]);
+const emit = defineEmits(["like", "edit", "delete"]);
 
 const profileImageSrc = computed(() =>
   props.profileImageURL && !showingFallback.value
     ? props.profileImageURL
     : fallbackImage
+);
+
+const formattedDate = computed(() =>
+  props.post.date.toLocaleDateString(undefined, { dateStyle: "medium" })
 );
 
 function handleProfileImageError() {
@@ -44,16 +43,16 @@ function handleProfileImageError() {
         />
       </a>
 
-      <h3>{{ username }}</h3>
-      <p class="post-date">{{ date }}</p>
+      <h3>{{ post.author.username }}</h3>
+      <p class="post-date">{{ formattedDate }}</p>
     </div>
 
-    <div v-if="imageURL">
-      <img class="post-img" :src="imageURL" alt="Post image" />
+    <div v-if="post.imageUrl">
+      <img class="post-img" :src="post.imageUrl" alt="Post image" />
     </div>
 
-    <p class="post-content">{{ content }}</p>
-    <button @click="emit('like')" class="like-button">{{ likes }} Like</button>
+    <p class="post-content">{{ post.content }}</p>
+    <button @click="emit('like', post.id)" class="like-button">{{ likes }} Like</button>
   </RouterLink>
 </template>
 l
