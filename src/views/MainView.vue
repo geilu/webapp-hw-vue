@@ -44,6 +44,7 @@ function resetLikes() {
   </div>
 </template>
 <style scoped>
+@import "../assets/styles.css";
 .post-list {
   display: flex;
   flex-direction: column;

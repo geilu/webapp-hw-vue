@@ -21,6 +21,7 @@ import PageFooter from "@/components/PageFooter.vue";
 </template>
 
 <style>
+@import "../assets/styles.css";
 .post-info-page {
   display: flex;
   flex-direction: column;
