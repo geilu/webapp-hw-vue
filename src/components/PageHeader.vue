@@ -14,10 +14,10 @@ defineProps({
         >Home</router-link
       >
       <router-link
-        to="/signup"
+        to="/login"
         class="header-link"
-        :class="{ active: activeTab === 'signup' }"
-        >Sign up</router-link
+        :class="{ active: activeTab === 'login' }"
+        >Log in</router-link
       >
     </nav>
   </div>
