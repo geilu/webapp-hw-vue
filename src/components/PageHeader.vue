@@ -1,7 +1,19 @@
 <script setup>
+import { useRouter } from "vue-router";
+import { ref } from "vue";
+
 defineProps({
   activeTab: String,
 });
+
+const router = useRouter();
+
+const isLoggedIn = ref(!!localStorage.getItem("token"));
+
+function logout() {
+  localStorage.removeItem("token");
+  router.push("/login");
+}
 </script>
 
 <template>
@@ -14,12 +26,16 @@ defineProps({
         >Home</router-link
       >
       <router-link
+        v-if="!isLoggedIn"
         to="/login"
         class="header-link"
         :class="{ active: activeTab === 'login' }"
         >Log in</router-link
       >
     </nav>
+    <button v-if="isLoggedIn" class="logout-button" @click="logout">
+      Log out
+    </button>
   </div>
 </template>
 
@@ -46,5 +62,13 @@ defineProps({
 }
 .active {
   text-decoration: underline;
+}
+.logout-button {
+  background-color: transparent;
+  border: none;
+  color: var(--dark);
+}
+.logout-button:hover {
+  background-color: transparent;
 }
 </style>

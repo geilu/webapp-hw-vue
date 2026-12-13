@@ -162,12 +162,6 @@ function validatePassword(password) {
   margin: 0;
   padding: 0;
 }
-.error {
-  color: red;
-  text-align: right;
-  font-size: 14px;
-  margin: 0;
-}
 .requirements-list {
   margin-left: 1em;
   margin-top: 0;

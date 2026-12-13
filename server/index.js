@@ -14,8 +14,24 @@ app.use(express.json());
 app.use(cors());
 app.use(cookieParser()); // Parse Cookie header and populate req.cookies with an object keyed by the cookie names.
 
+function requireAuth(req, res, next) {
+  const header = req.headers.authorization || "";
+  const token = header.startsWith("Bearer ") ? header.slice(7) : null;
+
+  if (!token) {
+    return res.status(401).json({ error: "Not logged in" });
+  }
+
+  try {
+    req.user = jwt.verify(token, process.env.JWT_SECRET); // { id, username, iat, exp }
+    next();
+  } catch {
+    res.status(401).json({ error: "Invalid or expired token" });
+  }
+}
+
 // 1. POST /api/posts - create a post
-app.post("/api/posts", async (req, res) => {
+app.post("/api/posts", requireAuth, async (req, res) => {
   try {
     const { poster_id, image_url, post_content } = req.body;
     const result = await pool.query(
@@ -32,7 +48,7 @@ app.post("/api/posts", async (req, res) => {
 });
 
 // 2. GET /api/posts - fetch all posts (with poster info)
-app.get("/api/posts", async (req, res) => {
+app.get("/api/posts", requireAuth, async (req, res) => {
   try {
     const result = await pool.query(
       `SELECT p.post_id, p.poster_id, p.post_content, p.image_url, p.post_date,
@@ -49,7 +65,7 @@ app.get("/api/posts", async (req, res) => {
 });
 
 // 3. GET /api/posts/:id - fetch one post
-app.get("/api/posts/:id", async (req, res) => {
+app.get("/api/posts/:id", requireAuth, async (req, res) => {
   try {
     const result = await pool.query(
       `SELECT p.post_id, p.poster_id, p.post_content, p.image_url, p.post_date,
@@ -70,7 +86,7 @@ app.get("/api/posts/:id", async (req, res) => {
 });
 
 // 4. PUT /api/posts/:id - update a post
-app.put("/api/posts/:id", async (req, res) => {
+app.put("/api/posts/:id", requireAuth, async (req, res) => {
   try {
     const { image_url, post_content } = req.body;
     const result = await pool.query(
@@ -91,7 +107,7 @@ app.put("/api/posts/:id", async (req, res) => {
 });
 
 // 5. DELETE /api/posts/:id - delete a post
-app.delete("/api/posts/:id", async (req, res) => {
+app.delete("/api/posts/:id", requireAuth, async (req, res) => {
   try {
     const result = await pool.query(
       "DELETE FROM posts WHERE post_id = $1 RETURNING post_id",
@@ -107,7 +123,7 @@ app.delete("/api/posts/:id", async (req, res) => {
   }
 });
 
-app.delete("/api/posts", async (req, res) => {
+app.delete("/api/posts", requireAuth, async (req, res) => {
   try {
     await pool.query("DELETE FROM posts");
     res.sendStatus(204);
@@ -154,6 +170,49 @@ app.post("/api/signup", async (req, res) => {
     );
 
     res.status(201).json({ user, token });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Server error" });
+  }
+});
+
+app.post("/api/login", async (req, res) => {
+  const { email, password } = req.body;
+
+  if (!email || !password) {
+    return res.status(400).json({ error: "Email and password are required" });
+  }
+
+  try {
+    const result = await pool.query(
+      "SELECT user_id, username, email, password FROM users WHERE email = $1",
+      [email]
+    );
+    const user = result.rows[0];
+
+    if (!user) {
+      return res.status(401).json({ error: "Invalid email or password" });
+    }
+
+    const match = await bcrypt.compare(password, user.password);
+    if (!match) {
+      return res.status(401).json({ error: "Invalid email or password" });
+    }
+
+    const token = jwt.sign(
+      { id: user.user_id, username: user.username },
+      process.env.JWT_SECRET,
+      { expiresIn: "7d" }
+    );
+
+    res.json({
+      user: {
+        user_id: user.user_id,
+        username: user.username,
+        email: user.email,
+      },
+      token,
+    });
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: "Server error" });
