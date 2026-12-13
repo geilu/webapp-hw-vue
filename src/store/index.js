@@ -1,5 +1,5 @@
 import { createStore } from "vuex";
-import { getPosts } from "@/api/posts";
+import { getPosts } from "../../server/api/posts";
 
 export default createStore({
   state: {
