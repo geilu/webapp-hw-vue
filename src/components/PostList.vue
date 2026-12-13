@@ -3,6 +3,7 @@ import { computed, ref } from "vue";
 import fallbackImage from "../assets/me.png";
 
 const props = defineProps({
+  postId: { type: Number, default: 0 },
   profileImageURL: { type: String, default: "" },
   username: { type: String, default: "" },
   date: { type: String, default: "" },
@@ -31,7 +32,7 @@ function handleProfileImageError() {
 </script>
 
 <template>
-  <article class="post">
+  <RouterLink :to="`/post/${props.postId}`" class="post">
     <div class="post-info">
       <a href="#">
         <img
@@ -53,7 +54,7 @@ function handleProfileImageError() {
 
     <p class="post-content">{{ content }}</p>
     <button @click="emit('like')" class="like-button">{{ likes }} Like</button>
-  </article>
+  </RouterLink>
 </template>
 l
 <style scoped>
@@ -82,6 +83,7 @@ l
   gap: 1em;
   border: 1px solid transparent;
   background-color: var(--background-light);
+  cursor: pointer;
 }
 .account-img {
   display: block;

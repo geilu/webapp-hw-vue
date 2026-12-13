@@ -28,7 +28,7 @@ const routes = [
     component: () => import("../views/LoginView.vue"),
   },
   {
-    path: "/post",
+    path: "/post/:id",
     name: "post",
     component: () => import("../views/PostInfoView.vue"),
   },

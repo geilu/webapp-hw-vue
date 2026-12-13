@@ -1,6 +1,13 @@
 <script setup>
 import PageHeader from "@/components/PageHeader.vue";
 import PageFooter from "@/components/PageFooter.vue";
+import { useRoute } from "vue-router";
+
+const route = useRoute();
+
+// todo: read post info using its id, sub placeholders with its data
+// eslint-disable-next-line no-unused-vars
+const id = route.params.id; // string, e.g. "42"
 </script>
 <template>
   <div>
