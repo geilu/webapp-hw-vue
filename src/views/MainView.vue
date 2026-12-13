@@ -4,6 +4,7 @@ import { useStore } from "vuex";
 import PageHeader from "../components/PageHeader.vue";
 import PageFooter from "@/components/PageFooter.vue";
 import PostList from "../components/PostList.vue";
+import router from "@/router";
 
 const store = useStore();
 const posts = computed(() => store.state.posts);
@@ -15,10 +16,13 @@ onMounted(() => {
 function handleLike(postId) {
   store.commit("likePost", postId);
 }
-
-function resetLikes() {
-  store.commit("resetLikes");
+function goToAddPost() {
+  router.push("/post/new");
 }
+
+// function resetLikes() {
+//   store.commit("resetLikes");
+// }
 
 console.log(posts.value);
 </script>
@@ -36,7 +40,11 @@ console.log(posts.value);
           @like="handleLike"
         />
       </section>
-      <button v-on:click="resetLikes">Reset likes</button>
+      <div class="button-row">
+        <!--     <button v-on:click="resetLikes">Reset likes</button>-->
+        <button @click="goToAddPost">Add post</button>
+        <button @click="store.dispatch('deleteAllPosts')">Delete all</button>
+      </div>
     </div>
     <PageFooter></PageFooter>
   </div>

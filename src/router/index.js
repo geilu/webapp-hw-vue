@@ -30,7 +30,7 @@ const routes = [
   },
   {
     path: "/post/:id",
-    name: "post",
+    name: "post-info",
     component: () => import("../views/PostInfoView.vue"),
     meta: { requiresAuth: true },
   },

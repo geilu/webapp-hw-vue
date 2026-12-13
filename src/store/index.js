@@ -1,5 +1,5 @@
 import { createStore } from "vuex";
-import { getPosts } from "../../server/api/posts";
+import { getPosts, deleteAllPosts } from "../../server/api/posts";
 
 export default createStore({
   state: {
@@ -40,7 +40,7 @@ export default createStore({
       commit("setPostsError", "");
 
       try {
-        const posts = await getPosts(); // already mapped by mapPost in posts.js
+        const posts = await getPosts();
         commit(
           "setPosts",
           posts.map((p) => ({ ...p, likes: 0 }))
@@ -49,6 +49,14 @@ export default createStore({
         commit("setPostsError", error.message || "Could not load posts.");
       } finally {
         commit("setPostsLoading", false);
+      }
+    },
+    async deleteAllPosts({ commit }) {
+      try {
+        await deleteAllPosts();
+        commit("setPosts", []);
+      } catch (error) {
+        commit("setPostsError", error.message || "Could not delete posts.");
       }
     },
   },
