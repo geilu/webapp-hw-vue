@@ -47,7 +47,7 @@ function validatePassword(password) {
 <template>
   <div>
     <PageHeader activeTab="signup" />
-    <div class="sl-page">
+    <div class="card-page">
       <h1>Create an account</h1>
       <form class="sl-form" @submit.prevent="onSubmit">
         <div class="sl-form-row">

@@ -5,7 +5,7 @@ import PageFooter from "@/components/PageFooter.vue";
 <template>
   <div>
     <PageHeader />
-    <main class="post-info-page">
+    <main class="card-page">
       <div class="post-info-card">
         <h2 class="card-header">Post by {username}</h2>
         {img here if present}
@@ -22,13 +22,6 @@ import PageFooter from "@/components/PageFooter.vue";
 
 <style>
 @import "../assets/styles.css";
-.post-info-page {
-  display: flex;
-  flex-direction: column;
-  min-height: 80vh;
-  align-items: center;
-  justify-content: center;
-}
 .post-info-card {
   background-color: #c8e5fa;
   padding: 2em;

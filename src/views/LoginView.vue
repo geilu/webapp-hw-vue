@@ -13,7 +13,7 @@ function onSubmit() {
 <template>
   <div>
     <PageHeader activeTab="login" />
-    <div class="sl-page">
+    <div class="card-page">
       <h1>Log in</h1>
       <form class="sl-form" @submit.prevent="onSubmit">
         <div class="sl-form-row">
@@ -67,5 +67,8 @@ function onSubmit() {
   border-radius: 6px;
   font-weight: 800;
   cursor: pointer;
+}
+.signup-button:hover {
+  background-color: var(--button-cta-hover);
 }
 </style>
