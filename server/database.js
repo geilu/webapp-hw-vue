@@ -50,10 +50,30 @@ async function createTables() {
     );
   `);
 }
+async function seedData() {
+  // 1. the user (skipped if the username or email already exists)
+  await pool.query(`
+    INSERT INTO users (username, email, password)
+    VALUES ('drblight', 'drblight@example.com', 'seeded-account-no-login')
+    ON CONFLICT DO NOTHING;
+  `);
 
+  // 2. the post (skipped if drblight already has this exact post)
+  await pool.query(`
+    INSERT INTO posts (poster_id, post_content)
+    SELECT u.user_id, 'the plague'
+    FROM users u
+    WHERE u.username = 'drblight'
+      AND NOT EXISTS (
+        SELECT 1 FROM posts p
+        WHERE p.poster_id = u.user_id AND p.post_content = 'the plague'
+      );
+  `);
+}
 async function initDb() {
   await createDatabaseIfMissing();
   await createTables();
+  await seedData();
   console.log("Database and tables are ready");
 }
 
