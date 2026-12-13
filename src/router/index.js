@@ -27,6 +27,16 @@ const routes = [
     name: "login",
     component: () => import("../views/LoginView.vue"),
   },
+  {
+    path: "/post/:id",
+    name: "post",
+    component: () => import("../views/PostInfoView.vue"),
+  },
+  {
+    path: "/post/new",
+    name: "post-new",
+    component: () => import("../views/AddPostView.vue"),
+  },
 ];
 
 const router = createRouter({

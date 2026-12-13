@@ -2,7 +2,7 @@
   <div>
     <PageHeader activeTab="contacts" />
 
-    <main class="contacts-page">
+    <main class="card-page">
       <h1>Contact us</h1>
 
       <section class="contacts-card">
@@ -39,14 +39,6 @@ export default {
 </script>
 
 <style>
-.contacts-page {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-height: 80vh;
-  justify-content: center;
-}
-
 .contacts-card {
   background-color: #c8e5fa;
   padding: 2em;
