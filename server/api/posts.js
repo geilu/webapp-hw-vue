@@ -27,11 +27,51 @@ export function mapPost(row) {
   };
 }
 
-export const getPosts = async () => (await request(API)).map(mapPost);
-export const getPost = async (id) => mapPost(await request(`${API}/${id}`));
+export const getPosts = async () =>
+  (
+    await request(API, {
+      headers: {
+        Authorization: `Bearer ${localStorage.getItem("token")}`,
+      },
+    })
+  ).map(mapPost);
+export const getPost = async (id) =>
+  mapPost(
+    await request(`${API}/${id}`, {
+      headers: {
+        Authorization: `Bearer ${localStorage.getItem("token")}`,
+      },
+    })
+  );
 export const createPost = (post) =>
-  request(API, { method: "POST", body: JSON.stringify(post) });
+  request(API, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${localStorage.getItem("token")}`,
+    },
+    body: JSON.stringify(post),
+  });
 export const updatePost = (id, post) =>
-  request(`${API}/${id}`, { method: "PUT", body: JSON.stringify(post) });
-export const deletePost = (id) => request(`${API}/${id}`, { method: "DELETE" });
-export const deleteAllPosts = () => request(API, { method: "DELETE" });
+  request(`${API}/${id}`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${localStorage.getItem("token")}`,
+    },
+    body: JSON.stringify(post),
+  });
+export const deletePost = (id) =>
+  request(`${API}/${id}`, {
+    method: "DELETE",
+    headers: {
+      Authorization: `Bearer ${localStorage.getItem("token")}`,
+    },
+  });
+export const deleteAllPosts = () =>
+  request(API, {
+    method: "DELETE",
+    headers: {
+      Authorization: `Bearer ${localStorage.getItem("token")}`,
+    },
+  });
