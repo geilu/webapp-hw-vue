@@ -11,8 +11,6 @@ const body = ref("");
 const error = ref("");
 const saving = ref(false);
 
-const POSTER_ID = 1;
-
 async function addPost() {
   error.value = "";
 
@@ -24,11 +22,10 @@ async function addPost() {
   saving.value = true;
   try {
     await createPost({
-      poster_id: POSTER_ID,
       image_url: null,
       post_content: body.value,
     });
-    router.push("/"); // home view refetches posts when it mounts
+    await router.push("/"); // home view refetches posts when it mounts
   } catch (e) {
     error.value = e.message;
   } finally {

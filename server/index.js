@@ -33,12 +33,12 @@ function requireAuth(req, res, next) {
 // 1. POST /api/posts - create a post
 app.post("/api/posts", requireAuth, async (req, res) => {
   try {
-    const { poster_id, image_url, post_content } = req.body;
+    const { image_url, post_content } = req.body;
     const result = await pool.query(
       `INSERT INTO posts (poster_id, image_url, post_content, post_date)
        VALUES ($1, $2, $3, NOW())
        RETURNING *`,
-      [poster_id, image_url, post_content]
+      [req.user.id, image_url, post_content]
     );
     res.status(201).json(result.rows[0]);
   } catch (err) {
