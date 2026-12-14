@@ -1,6 +1,7 @@
 # webapp-hw-vue
 
 ## Project setup
+make sure postgresql is installed and ready on port 5432 with user `postgres` and password `password`
 ```
 npm install
 ```
